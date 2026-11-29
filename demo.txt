@@ -1,0 +1,11 @@
+gguf-safety-scan  2 file(s)
+File                         Verdict  Score  Findings
+------------------------------------------------------------------------------
+clean-model.gguf             PASS       100  0
+suspicious-model.gguf        BLOCK       20  4
+    [medium] metadata-url: URL in model metadata: https://example.invalid/payload.sh (model.download)
+    [medium] suspicious-key: metadata key suggests download/script/command content (model.download)
+    [medium] metadata-url: URL in model metadata: https://example.invalid/x.sh (model.note)
+    [high] shell-pattern: pipe-to-shell download command in model metadata (model.note)
+
+1 file(s) BLOCKED. Do not load them until the findings are explained.
